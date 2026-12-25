@@ -1,0 +1,11 @@
+name: xcode-probe-m15
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: macos-15
+    steps:
+      - run: |
+          sw_vers
+          ls -d /Applications/Xcode*.app 2>/dev/null
+          xcodebuild -version 2>/dev/null || true
