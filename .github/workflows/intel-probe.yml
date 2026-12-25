@@ -1,0 +1,20 @@
+name: intel-runner-probe
+on:
+  workflow_dispatch:
+jobs:
+  m15intel:
+    runs-on: macos-15-intel
+    steps:
+      - run: |
+          sw_vers
+          uname -m
+          ls -d /Applications/Xcode*.app 2>/dev/null || true
+          xcodebuild -version || true
+  m26intel:
+    runs-on: macos-26-intel
+    steps:
+      - run: |
+          sw_vers
+          uname -m
+          ls -d /Applications/Xcode*.app 2>/dev/null || true
+          xcodebuild -version || true
